@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafael Cayabyab (Raf) — Shopify, E-Commerce &amp; Delivery Portfolio</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            slatebg: '#0b1120',
+            slatecard: '#111827',
+            slatesurface: '#1e293b',
+            amberaccent: '#f59e0b',
+            emeraldaccent: '#10b981',
+          },
+          boxShadow: {
+            glow: '0 0 35px -10px rgba(245, 158, 11, 0.25)',
+            emeraldglow: '0 0 35px -10px rgba(16, 185, 129, 0.22)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle grid texture & scrollbar styling */
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Smooth modal transition */
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b1120;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-grid-pattern antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <!-- Ambient Background Accents -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[46rem] h-[24rem] rounded-full bg-amber-500/10 blur-3xl"></div>
+    <div class="absolute top-[42%] -right-24 w-[32rem] h-[32rem] rounded-full bg-emerald-500/10 blur-3xl"></div>
+    <div class="absolute bottom-0 -left-24 w-[28rem] h-[28rem] rounded-full bg-sky-500/5 blur-3xl"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand / Monogram -->
+      <a href="#top" class="group flex items-center gap-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-400/60">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-500/20 via-slate-900 to-emerald-500/20 font-mono text-sm font-bold text-amber-300 transition duration-200 group-hover:border-amber-400/70 group-hover:scale-105">
+          RC
+        </span>
+        <div>
+          <span class="block text-sm font-semibold tracking-tight text-white">Rafael Cayabyab</span>
+          <span class="block font-mono text-[11px] text-emerald-400/90">Raf · E-Commerce &amp; Delivery</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+        <a href="#work" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-amber-300">
+          Featured Work
+        </a>
+        <a href="#capabilities" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-amber-300">
+          Capabilities
+        </a>
+        <a href="#experience" class="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800/70 hover:text-amber-300">
+          Experience
+        </a>
+        <a href="#contact" class="ml-2 inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-amber-400">
+          <span>Get in Touch</span>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobileMenuBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+        class="inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/90 p-2.5 text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300 md:hidden"
+      >
+        <span class="sr-only">Toggle navigation menu</span>
+        <!-- Hamburger Icon -->
+        <svg id="hamburgerIcon" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <!-- Close Icon -->
+        <svg id="closeMenuIcon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-slate-800/80 bg-slate-950/95 px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-1.5">
+        <a href="#work" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800/80 hover:text-amber-300">
+          Featured Work
+        </a>
+        <a href="#capabilities" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800/80 hover:text-amber-300">
+          Capabilities &amp; Stack
+        </a>
+        <a href="#experience" class="mobile-nav-link rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-slate-800/80 hover:text-amber-300">
+          Career Timeline
+        </a>
+        <a href="#contact" class="mobile-nav-link mt-2 inline-flex items-center justify-center rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400">
+          Engagement &amp; Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <!-- Left Column: Intro & Value Proposition -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Available for Shopify, E-Commerce, PM &amp; QA Engagements</span>
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-wider text-amber-400">
+              Caloocan City, Metro Manila, Philippines
+            </p>
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+              Rafael Cayabyab
+              <span class="mt-1 block bg-gradient-to-r from-amber-300 via-amber-400 to-emerald-400 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl lg:text-4xl">
+                Shopify, E-Commerce &amp; Delivery Lead
+              </span>
+            </h1>
+          </div>
+
+          <p class="text-base leading-relaxed text-slate-300 sm:text-lg">
+            With <strong class="font-semibold text-white">10+ years of experience</strong> spanning
+            <span class="text-amber-300 font-medium">Shopify administration &amp; e-commerce web development</span>,
+            <span class="text-emerald-300 font-medium">Software Project Management</span>,
+            <span class="text-amber-300 font-medium">Service Desk Leadership</span>, and
+            <span class="text-emerald-300 font-medium">Software Quality Assurance</span>, I help brands and teams ship clean storefronts, reliable operations, and structured releases without costly regressions.
+          </p>
+
+          <!-- Quick Jump Links & CTAs -->
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href="#work"
+              class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-glow transition hover:bg-amber-400"
+            >
+              <span>Featured Work</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a
+              href="#experience"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-emerald-400/50 hover:text-emerald-300"
+            >
+              <span>Experience</span>
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900/50 px-5 py-3 text-sm font-semibold text-slate-300 transition hover:border-amber-400/40 hover:text-amber-300"
+            >
+              <span>Contact</span>
+            </a>
+          </div>
+
+          <!-- Contact Strip -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-slate-800/80 pt-5 text-xs sm:text-sm text-slate-300">
+            <a href="tel:+639777228430" class="inline-flex items-center gap-2 font-mono hover:text-amber-300 transition">
+              <svg class="h-4 w-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span>+63 977 722 8430</span>
+            </a>
+            <a href="mailto:spk.ralph@gmail.com" class="inline-flex items-center gap-2 font-mono hover:text-emerald-300 transition">
+              <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>spk.ralph@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Executive Snapshot Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 shadow-xl backdrop-blur-sm sm:p-7">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Practice Snapshot</span>
+                <h2 class="mt-0.5 text-lg font-bold text-white">Raf · Operational &amp; Web Precision</h2>
+              </div>
+              <!-- Geometric SVG Emblem -->
+              <svg class="h-10 w-10 text-amber-400 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="34" height="34" rx="10" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.5" />
+                <path d="M12 20L18 26L29 14" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="12" cy="13" r="2" fill="#f59e0b" />
+              </svg>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3.5">
+              <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5">
+                <div class="font-mono text-2xl font-bold text-amber-400">10+ Yrs</div>
+                <div class="mt-0.5 text-xs text-slate-400">IT, QA, PM &amp; Service Delivery</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5">
+                <div class="font-mono text-2xl font-bold text-emerald-400">4+ Brands</div>
+                <div class="mt-0.5 text-xs text-slate-400">AU &amp; US E-Commerce Storefronts</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5">
+                <div class="font-mono text-sm font-semibold text-white">Shopify &amp; Feeds</div>
+                <div class="mt-0.5 text-xs text-slate-400">Metafields, SEO, GMC, Klaviyo</div>
+              </div>
+              <div class="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3.5">
+                <div class="font-mono text-sm font-semibold text-white">Governance &amp; QA</div>
+                <div class="mt-0.5 text-xs text-slate-400">SLAs, SOWs, Agile, Playwright</div>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 text-xs leading-relaxed text-slate-300">
+              <span class="font-semibold text-amber-300">How I work:</span> Combining hands-on Shopify catalog &amp; storefront execution with structured QA verification—checking layout responsiveness, SEO/metafields, feed crawl readiness, and email DNS health before go-live.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FEATURED E-COMMERCE & WEB WORK SECTION -->
+    <section id="work" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="max-w-2xl space-y-2.5">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">
+            Selected Storefronts &amp; Case Studies
+          </span>
+          <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Featured E-Commerce &amp; Web Work
+          </h2>
+          <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+            Filter case studies by discipline or click any card to inspect full deliverables, merchandising workflows, and QA &amp; optimization notes.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active-filter rounded-xl border border-amber-400 bg-amber-500 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 transition"
+          >
+            All
+          </button>
+          <button
+            type="button"
+            data-filter="shopify"
+            class="filter-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
+          >
+            Shopify &amp; E-Commerce
+          </button>
+          <button
+            type="button"
+            data-filter="qa-ops"
+            class="filter-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2 text-xs sm:text-sm font-medium text-slate-300 transition hover:border-emerald-400/50 hover:text-emerald-300"
+          >
+            QA &amp; Operations
+          </button>
+        </div>
+      </div>
+
+      <!-- Case Study Cards Grid -->
+      <div id="projectsGrid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Populated dynamically via JS for clean interactivity, filtering & modal trigger -->
+      </div>
+    </section>
+
+    <!-- 3. CORE CAPABILITIES & TECH STACK SECTION -->
+    <section id="capabilities" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="max-w-2xl space-y-2.5">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+          Technical &amp; Operational Toolkit
+        </span>
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Core Capabilities &amp; Tech Stack
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+          Practical depth across storefront platforms, marketing feeds, quality engineering, delivery governance, and data/cloud tooling.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Pillar 1: Shopify & E-Commerce -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-amber-400/40">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 font-mono text-sm font-bold">
+              01
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-white">Shopify &amp; E-Commerce</h3>
+              <p class="text-xs text-slate-400">Storefront builds, catalog structure, feeds &amp; retention</p>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">Shopify</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">HTML</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">JavaScript</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">WordPress</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Webflow</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">Klaviyo</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">Meta Catalog</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">Google Merchant Center</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">SEO &amp; Metafields</span>
+          </div>
+        </div>
+
+        <!-- Pillar 2: QA & Testing -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-emerald-400/40">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-mono text-sm font-bold">
+              02
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-white">QA &amp; Testing</h3>
+              <p class="text-xs text-slate-400">Functional, API, automation &amp; defect lifecycle rigor</p>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 font-mono text-xs text-emerald-300">ISTQB</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Playwright</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Postman</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Azure DevOps</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">JIRA</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">HP ALM</span>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Project & Service Management -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-amber-400/40">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400 font-mono text-sm font-bold">
+              03
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-white">Project &amp; Service Management</h3>
+              <p class="text-xs text-slate-400">Delivery planning, stakeholder alignment &amp; service governance</p>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">Agile</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">Scrum</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">Kanban</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">ClickUp</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Confluence</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">SharePoint</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">SLAs</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">SOWs</span>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Data / Tools -->
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-emerald-400/40">
+          <div class="flex items-center gap-3">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 font-mono text-sm font-bold">
+              04
+            </span>
+            <div>
+              <h3 class="text-lg font-bold text-white">Data / Tools</h3>
+              <p class="text-xs text-slate-400">Databases, cloud infrastructure, CMS, observability &amp; scripting</p>
+            </div>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Oracle</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">MS SQL Server</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">MySQL</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-amber-200">AWS</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Directus CMS</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-200">Kibana</span>
+            <span class="rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-emerald-300">Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAREER TIMELINE / EXPERIENCE & EDUCATION SECTION -->
+    <section id="experience" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="max-w-2xl space-y-2.5">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-amber-400">
+          Career Progression &amp; Background
+        </span>
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Experience &amp; Education
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+          A decade of leading service desks, managing software projects, ensuring quality across regulated and high-volume platforms, and supporting digital commerce.
+        </p>
+      </div>
+
+      <!-- Vertical Timeline -->
+      <div class="relative mt-10 space-y-6 before:absolute before:top-2 before:bottom-2 before:left-4 before:w-0.5 before:bg-gradient-to-b before:from-amber-400 before:via-emerald-400 before:to-slate-700 sm:before:left-6">
+        <!-- Role 1 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-amber-400 bg-slate-950 ring-4 ring-amber-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-amber-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Service Desk Manager</h3>
+                <p class="text-sm font-medium text-amber-300">Bond Software Group Pty Ltd · <span class="text-slate-400 font-normal">Melbourne, Australia</span></p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                May 2024 – Sep 2026
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Led service desk operations, incident escalation, SLA governance, post-deployment support, and structured client communication across software deployments and operational workflows.
+            </p>
+          </div>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-emerald-400 bg-slate-950 ring-4 ring-emerald-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-emerald-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Software Quality Assurance Specialist</h3>
+                <p class="text-sm font-medium text-emerald-300">Abbott Rapid Diagnostics · <span class="text-slate-400 font-normal">Taguig City, Philippines</span></p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                Jan 2024 – May 2024
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Executed structured test planning, verification protocols, defect tracking, and release quality checks within a high-compliance diagnostics environment.
+            </p>
+          </div>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-amber-400 bg-slate-950 ring-4 ring-amber-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-amber-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Software Project Manager</h3>
+                <p class="text-sm font-medium text-amber-300">Tag Direct Australia · <span class="text-slate-400 font-normal">Melbourne, Australia</span></p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                Aug 2022 – Jan 2024
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Coordinated end-to-end project schedules, scope, task prioritization, and cross-functional delivery across Shopify, e-commerce initiatives, and engineering teams using ClickUp and Jira.
+            </p>
+          </div>
+        </article>
+
+        <!-- Role 4 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-emerald-400 bg-slate-950 ring-4 ring-emerald-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-emerald-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Sr. Functional Tester</h3>
+                <p class="text-sm font-medium text-emerald-300">ATOS Philippines – M-PESA Africa Project</p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                Nov 2021 – Aug 2022
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Validated critical mobile money and financial transaction workflows, integration scenarios, and regression suites for the M-PESA Africa platform.
+            </p>
+          </div>
+        </article>
+
+        <!-- Role 5 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-amber-400 bg-slate-950 ring-4 ring-amber-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-amber-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Software QA Analyst</h3>
+                <p class="text-sm font-medium text-amber-300">Acquire BPO – LKG Australia &amp; NBL Australia</p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                Jan 2017 – Nov 2021
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Partnered with Australian product and engineering teams on functional testing, release readiness, bug triage, and system reliability across multi-year engagements.
+            </p>
+          </div>
+        </article>
+
+        <!-- Role 6 -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-emerald-400 bg-slate-950 ring-4 ring-emerald-400/15"></span>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-6 transition hover:border-emerald-400/40">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-lg font-bold text-white">Junior QA Engineer</h3>
+                <p class="text-sm font-medium text-emerald-300">Betica Technology Solutions</p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-slate-700/80 bg-slate-950/80 px-3 py-1 font-mono text-xs text-slate-300">
+                Oct 2015 – Dec 2016
+              </span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-slate-300">
+              Built foundational software testing discipline through test case authoring, UI/functional verification, and defect reporting.
+            </p>
+          </div>
+        </article>
+
+        <!-- Education Card -->
+        <article class="relative pl-12 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-5 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-amber-300 bg-amber-500/20 ring-4 ring-amber-400/15"></span>
+          <div class="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/20 p-5 sm:p-6">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-amber-400">Education</span>
+                <h3 class="mt-0.5 text-lg font-bold text-white">Bachelor’s Degree in Information Technology</h3>
+                <p class="text-sm font-medium text-slate-300">Technological Institute of the Philippines</p>
+              </div>
+              <span class="inline-flex w-fit rounded-lg border border-amber-400/30 bg-amber-500/10 px-3 py-1 font-mono text-xs text-amber-200">
+                2010 – 2015
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ENGAGEMENT & CONTACT SECTION -->
+    <section id="contact" class="mx-auto max-w-6xl px-4 pt-16 pb-20 sm:px-6 sm:pt-20 sm:pb-24 lg:px-8">
+      <div class="max-w-2xl space-y-2.5">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">
+          Work Together
+        </span>
+        <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Engagement Models &amp; Contact
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300 sm:text-base">
+          Flexible engagement options tailored to how your team operates—from ongoing storefront administration and QA to defined project milestones.
+        </p>
+      </div>
+
+      <!-- Flexible Engagement Models -->
+      <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Option 01</div>
+          <h3 class="mt-1.5 text-lg font-bold text-white">Hourly</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Ideal for ad-hoc Shopify updates, catalog batches, feed troubleshooting, bug triage, or targeted QA reviews with transparent time tracking.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/30 bg-slate-900/85 p-5">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Option 02</div>
+          <h3 class="mt-1.5 text-lg font-bold text-white">Part-Time / Retainer</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Consistent weekly or monthly capacity for ongoing store operations, product launches, Klaviyo/GMC/Meta maintenance, and delivery support.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-5">
+          <div class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Option 03</div>
+          <h3 class="mt-1.5 text-lg font-bold text-white">Project-Based / Milestone</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            Scoped deliverables with clear milestones, acceptance criteria, and layout/QA verification—great for store takeovers, migrations, or audits.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Card + Interactive Inquiry Form -->
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <!-- Left: Direct Contact & Copy Actions -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-slate-900/85 p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="font-mono text-xs uppercase tracking-wider text-amber-400">Direct Contact</span>
+            <h3 class="text-2xl font-bold text-white">Let’s build &amp; ship reliably</h3>
+            <p class="text-sm leading-relaxed text-slate-300">
+              Reach out directly by email or phone for Shopify storefront work, project management, service desk leadership, or QA engagements.
+            </p>
+
+            <div class="space-y-3 pt-2">
+              <!-- Email Row -->
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase text-slate-400">Email</div>
+                  <a id="emailText" href="mailto:spk.ralph@gmail.com" class="block truncate font-mono text-sm font-medium text-amber-300 hover:underline">
+                    spk.ralph@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  data-copy="spk.ralph@gmail.com"
+                  data-label="Email"
+                  class="copy-btn shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition hover:border-amber-400/60 hover:text-amber-300"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone Row -->
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-mono uppercase text-slate-400">Phone / Mobile</div>
+                  <a id="phoneText" href="tel:+639777228430" class="block truncate font-mono text-sm font-medium text-emerald-300 hover:underline">
+                    +63 977 722 8430
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  data-copy="+63 977 722 8430"
+                  data-label="Phone"
+                  class="copy-btn shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition hover:border-emerald-400/60 hover:text-emerald-300"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Location Row -->
+              <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
+                <div class="text-[11px] font-mono uppercase text-slate-400">Location</div>
+                <div class="mt-0.5 text-sm font-medium text-slate-200">
+                  Caloocan City, Metro Manila, Philippines
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback Message Box (no alert()) -->
+          <div id="copyFeedback" role="status" aria-live="polite" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs font-medium text-emerald-300">
+          </div>
+        </div>
+
+        <!-- Right: Interactive Project / Engagement Inquiry Form -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-800 bg-slate-900/85 p-6 sm:p-7">
+          <h3 class="text-xl font-bold text-white">Send an Engagement Inquiry</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-400">
+            Outline your goals, preferred engagement model, and timeline—you can send via your email client or copy a ready-to-send brief.
+          </p>
+
+          <form id="inquiryForm" class="mt-5 space-y-4">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="senderName" class="block text-xs font-medium text-slate-300">Your Name *</label>
+                <input
+                  id="senderName"
+                  name="senderName"
+                  type="text"
+                  required
+                  placeholder="e.g., Alex Morgan"
+                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="senderEmail" class="block text-xs font-medium text-slate-300">Your Email *</label>
+                <input
+                  id="senderEmail"
+                  name="senderEmail"
+                  type="email"
+                  required
+                  placeholder="alex@brand.com"
+                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="engagementModel" class="block text-xs font-medium text-slate-300">Engagement Model</label>
+                <select
+                  id="engagementModel"
+                  name="engagementModel"
+                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                >
+                  <option value="Hourly">Hourly</option>
+                  <option value="Part-Time / Retainer">Part-Time / Retainer</option>
+                  <option value="Project-Based / Milestone">Project-Based / Milestone</option>
+                </select>
+              </div>
+              <div>
+                <label for="focusArea" class="block text-xs font-medium text-slate-300">Primary Focus</label>
+                <select
+                  id="focusArea"
+                  name="focusArea"
+                  class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
+                >
+                  <option value="Shopify & E-Commerce Storefront">Shopify &amp; E-Commerce Storefront</option>
+                  <option value="Feeds, SEO, Klaviyo & Merchandising">Feeds, SEO, Klaviyo &amp; Merchandising</option>
+                  <option value="Software Project / Service Desk Delivery">Software Project / Service Desk Delivery</option>
+                  <option value="Software Quality Assurance (QA)">Software Quality Assurance (QA)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="projectDetails" class="block text-xs font-medium text-slate-300">Project or Role Details *</label>
+              <textarea
+                id="projectDetails"
+                name="projectDetails"
+                rows="4"
+                required
+                placeholder="Share your website URL, current setup, deliverables, or target start date..."
+                class="mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+              >
+                Compose in Email App
+              </button>
+              <button
+                id="copyBriefBtn"
+                type="button"
+                class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+              >
+                Copy Formatted Brief
+              </button>
+            </div>
+
+            <!-- Form Status Message Box -->
+            <div id="formStatusBox" role="status" aria-live="polite" class="hidden rounded-xl border px-4 py-3 text-xs sm:text-sm"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/90">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      <div>
+        <span class="font-semibold text-slate-200">Rafael Cayabyab (Raf)</span> · Caloocan City, Metro Manila, Philippines
+      </div>
+      <div class="font-mono">
+        +63 977 722 8430 · spk.ralph@gmail.com
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY DETAIL MODAL -->
+  <div
+    id="caseStudyModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4"
+  >
+    <div id="modalCard" class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div>
+          <div id="modalBadges" class="flex flex-wrap gap-2 mb-2"></div>
+          <h3 id="modalTitle" class="text-2xl font-bold text-white"></h3>
+          <a
+            id="modalLiveUrl"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-1 inline-flex items-center gap-1.5 font-mono text-xs text-amber-300 hover:underline"
+          >
+            <span id="modalUrlText"></span>
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close case study details"
+          class="rounded-xl border border-slate-700 bg-slate-950 p-2 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5 text-sm text-slate-300">
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-amber-400">Overview</h4>
+          <p id="modalSummary" class="mt-1.5 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">Key Deliverables</h4>
+          <ul id="modalDeliverables" class="mt-2 space-y-2 list-disc list-inside text-slate-200"></ul>
+        </div>
+
+        <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/5 p-4">
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-300">QA &amp; Optimization Notes</h4>
+          <p id="modalQaNotes" class="mt-1.5 leading-relaxed text-slate-200"></p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">Tools &amp; Stack</h4>
+          <div id="modalTags" class="mt-2 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-5">
+        <a
+          id="modalVisitBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs sm:text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
+        >
+          <span>Visit Storefront</span>
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          </svg>
+        </a>
+        <button
+          id="modalDoneBtn"
+          type="button"
+          class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-xs sm:text-sm font-medium text-slate-200 transition hover:border-slate-500"
+        >
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    /**
+     * Featured E-Commerce & Web Work dataset
+     * Categories: 'shopify' (Shopify & E-Commerce), 'qa-ops' (QA & Operations)
+     */
+    const PROJECTS = [
+      {
+        id: 'puradown',
+        name: 'Puradown',
+        url: 'https://www.puradown.com.au/',
+        displayUrl: 'puradown.com.au',
+        monogram: 'PD',
+        accent: 'amber',
+        categories: ['shopify', 'qa-ops'],
+        categoryLabels: ['Shopify & E-Commerce', 'QA & Operations'],
+        shortDesc:
+          'Shopify product & catalog management, merchandising workflows, and DNS/email infrastructure support including DKIM & MX record configuration.',
+        deliverables: [
+          'Managed Shopify product setup, catalog organization, and structured merchandising workflows for bedding & home lines.',
+          'Configured and verified DNS records including DKIM and MX entries to support reliable email authentication and deliverability.',
+          'Coordinated catalog updates and storefront readiness alongside operational stakeholders.'
+        ],
+        qaNotes:
+          'Verified DNS propagation and DKIM/MX alignment alongside catalog accuracy so product launches and transactional/marketing email domains stayed clean and dependable.',
+        tags: ['Shopify', 'Catalog Management', 'Merchandising', 'DNS', 'DKIM', 'MX Records']
+      },
+      {
+        id: 'wearnala',
+        name: 'Wear Nala',
+        url: 'https://wearnala.com/',
+        displayUrl: 'wearnala.com',
+        monogram: 'WN',
+        accent: 'emerald',
+        categories: ['shopify', 'qa-ops'],
+        categoryLabels: ['Shopify & E-Commerce', 'QA & Operations'],
+        shortDesc:
+          'Shopify administration, product attributes, metafields, SEO fields, storefront layout checks, Google Merchant Center (GMC) default image setup for crawl readiness, Klaviyo automation, and Meta Catalog updates.',
+        deliverables: [
+          'Administered Shopify products, attributes, collections, metafields, and SEO fields with consistent formatting.',
+          'Set up default Google Merchant Center (GMC) placeholder/default images on products lacking final photography so Google crawls storefront URLs cleanly once finalized.',
+          'Maintained Klaviyo automation workflows and synchronized Meta Catalog product feeds.'
+        ],
+        qaNotes:
+          'Conducted post-addition storefront layout checks across desktop/mobile views and validated structured attributes, SEO metadata, and feed readiness prior to live visibility.',
+        tags: ['Shopify Admin', 'Metafields', 'SEO', 'Google Merchant Center', 'Klaviyo', 'Meta Catalog', 'Layout QA']
+      },
+      {
+        id: 'fundaysweets',
+        name: 'Funday Sweets',
+        url: 'https://www.fundaysweets.com/',
+        displayUrl: 'fundaysweets.com',
+        monogram: 'FS',
+        accent: 'amber',
+        categories: ['shopify'],
+        categoryLabels: ['Shopify & E-Commerce'],
+        shortDesc:
+          'E-commerce storefront support, catalog setup, and responsive web updates.',
+        deliverables: [
+          'Supported ongoing e-commerce storefront maintenance and product catalog setup.',
+          'Implemented responsive web updates to keep storefront sections and product presentation consistent across screen sizes.'
+        ],
+        qaNotes:
+          'Reviewed responsive layout behavior, product listing presentation, and storefront navigation to ensure a smooth browsing experience across devices.',
+        tags: ['E-Commerce Storefront', 'Catalog Setup', 'Responsive Web', 'HTML / CSS']
+      },
+      {
+        id: 'kezs',
+        name: 'Kezs',
+        url: 'https://kezs.com.au/',
+        displayUrl: 'kezs.com.au',
+        monogram: 'KZ',
+        accent: 'emerald',
+        categories: ['shopify'],
+        categoryLabels: ['Shopify & E-Commerce'],
+        shortDesc:
+          'E-commerce website and product catalog development/support.',
+        deliverables: [
+          'Assisted with e-commerce website updates and structured product catalog setup and maintenance.',
+          'Ensured product details, collections, and storefront presentation remained accurate and up to date.'
+        ],
+        qaNotes:
+          'Checked catalog consistency and page rendering after updates to prevent broken links, mismatched attributes, or formatting drift.',
+        tags: ['E-Commerce Website', 'Product Catalog', 'Storefront Support', 'Web Development']
+      }
+    ];
+
+    /**
+     * Renders project cards based on active category filter
+     * @param {string} filter - 'all' | 'shopify' | 'qa-ops'
+     */
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projectsGrid');
+      if (!grid) return;
+
+      const filtered =
+        filter === 'all'
+          ? PROJECTS
+          : PROJECTS.filter((item) => item.categories.includes(filter));
+
+      grid.innerHTML = filtered
+        .map((project) => {
+          const isEmerald = project.accent === 'emerald';
+          const badgeStyle = isEmerald
+            ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+            : 'border-amber-500/30 bg-amber-500/10 text-amber-300';
+          const monogramStyle = isEmerald
+            ? 'border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
+            : 'border-amber-400/30 bg-amber-500/10 text-amber-300';
+          const hoverBorder = isEmerald ? 'hover:border-emerald-400/50' : 'hover:border-amber-400/50';
+
+          return `
+            <article
+              data-project-id="${project.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Inspect case study for ${project.name}"
+              class="project-card group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400/60 ${hoverBorder}"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border font-mono text-sm font-bold ${monogramStyle}">
+                      ${project.monogram}
+                    </span>
+                    <div>
+                      <h3 class="text-xl font-bold text-white group-hover:text-amber-300 transition">
+                        ${project.name}
+                      </h3>
+                      <span class="font-mono text-xs text-slate-400">${project.displayUrl}</span>
+                    </div>
+                  </div>
+                  <span class="rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium ${badgeStyle}">
+                    ${project.categoryLabels[0]}
+                  </span>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                  ${project.shortDesc}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${project.tags
+                    .slice(0, 5)
+                    .map(
+                      (tag) =>
+                        `<span class="rounded-md border border-slate-800 bg-slate-950/75 px-2.5 py-1 font-mono text-[11px] text-slate-300">${tag}</span>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="mt-6 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs font-semibold">
+                <span class="text-amber-300 group-hover:translate-x-0.5 transition inline-flex items-center gap-1.5">
+                  <span>View Deliverables &amp; QA Notes</span>
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+                <a
+                  href="${project.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-external-link="true"
+                  class="inline-flex items-center gap-1 font-mono text-slate-400 hover:text-emerald-300 transition"
+                >
+                  <span>Live Site</span>
+                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Attach card click & keyboard listeners
+      grid.querySelectorAll('.project-card').forEach((card) => {
+        const id = card.getAttribute('data-project-id');
+        card.addEventListener('click', (e) => {
+          // Allow direct external link click without opening modal
+          if (e.target.closest('[data-external-link="true"]')) return;
+          openCaseStudyModal(id);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCaseStudyModal(id);
+          }
+        });
+      });
+    }
+
+    /**
+     * Opens the Case Study modal for a given project ID
+     * @param {string} projectId
+     */
+    function openCaseStudyModal(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById('caseStudyModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBadges = document.getElementById('modalBadges');
+      const modalLiveUrl = document.getElementById('modalLiveUrl');
+      const modalUrlText = document.getElementById('modalUrlText');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalDeliverables = document.getElementById('modalDeliverables');
+      const modalQaNotes = document.getElementById('modalQaNotes');
+      const modalTags = document.getElementById('modalTags');
+      const modalVisitBtn = document.getElementById('modalVisitBtn');
+
+      modalTitle.textContent = project.name;
+      modalBadges.innerHTML = project.categoryLabels
+        .map(
+          (label, idx) => `
+          <span class="rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+            idx === 0
+              ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
+              : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+          }">${label}</span>
+        `
+        )
+        .join('');
+
+      modalLiveUrl.href = project.url;
+      modalUrlText.textContent = project.url;
+      modalVisitBtn.href = project.url;
+
+      modalSummary.textContent = project.shortDesc;
+      modalDeliverables.innerHTML = project.deliverables
+        .map((item) => `<li class="leading-relaxed">${item}</li>`)
+        .join('');
+      modalQaNotes.textContent = project.qaNotes;
+      modalTags.innerHTML = project.tags
+        .map(
+          (tag) =>
+            `<span class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-xs text-slate-200">${tag}</span>`
+        )
+        .join('');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('closeModalBtn')?.focus();
+    }
+
+    /**
+     * Closes the Case Study modal
+     */
+    function closeCaseStudyModal() {
+      const modal = document.getElementById('caseStudyModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Copies text to clipboard using execCommand fallback for iFrame compatibility,
+     * with navigator.clipboard fallback when available.
+     * @param {string} text
+     * @returns {boolean}
+     */
+    function copyToClipboardSafe(text) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (successful) return true;
+      } catch (err) {
+        // Fallback below
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).catch(() => {});
+        return true;
+      }
+      return false;
+    }
+
+    /**
+     * Displays non-intrusive status message in the contact section
+     * @param {string} message
+     * @param {'success'|'error'} type
+     */
+    function showFormStatus(message, type = 'success') {
+      const box = document.getElementById('formStatusBox');
+      if (!box) return;
+      box.classList.remove(
+        'hidden',
+        'border-emerald-500/30',
+        'bg-emerald-500/10',
+        'text-emerald-300',
+        'border-rose-500/30',
+        'bg-rose-500/10',
+        'text-rose-300'
+      );
+      if (type === 'success') {
+        box.classList.add('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-300');
+      } else {
+        box.classList.add('border-rose-500/30', 'bg-rose-500/10', 'text-rose-300');
+      }
+      box.textContent = message;
+    }
+
+    // Initialize interactive behaviors on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initial project grid render
+      renderProjects('all');
+
+      // 2. Category filter buttons
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter') || 'all';
+          renderProjects(selectedFilter);
+
+          filterButtons.forEach((b) => {
+            b.classList.remove('border-amber-400', 'bg-amber-500', 'text-slate-950', 'font-semibold');
+            b.classList.add('border-slate-700', 'bg-slate-900/90', 'text-slate-300', 'font-medium');
+          });
+          btn.classList.remove('border-slate-700', 'bg-slate-900/90', 'text-slate-300', 'font-medium');
+          btn.classList.add('border-amber-400', 'bg-amber-500', 'text-slate-950', 'font-semibold');
+        });
+      });
+
+      // 3. Modal close interactions
+      document.getElementById('closeModalBtn')?.addEventListener('click', closeCaseStudyModal);
+      document.getElementById('modalDoneBtn')?.addEventListener('click', closeCaseStudyModal);
+      document.getElementById('caseStudyModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'caseStudyModal') {
+          closeCaseStudyModal();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCaseStudyModal();
+        }
+      });
+
+      // 4. Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const hamburgerIcon = document.getElementById('hamburgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isOpen = !mobileMenu?.classList.contains('hidden');
+        if (isOpen) {
+          mobileMenu?.classList.add('hidden');
+          hamburgerIcon?.classList.remove('hidden');
+          closeMenuIcon?.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        } else {
+          mobileMenu?.classList.remove('hidden');
+          hamburgerIcon?.classList.add('hidden');
+          closeMenuIcon?.classList.remove('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu?.classList.add('hidden');
+          hamburgerIcon?.classList.remove('hidden');
+          closeMenuIcon?.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 5. Copy contact details buttons
+      const feedbackEl = document.getElementById('copyFeedback');
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const valueToCopy = btn.getAttribute('data-copy') || '';
+          const label = btn.getAttribute('data-label') || 'Contact info';
+          const ok = copyToClipboardSafe(valueToCopy);
+          if (feedbackEl) {
+            feedbackEl.classList.remove('hidden');
+            feedbackEl.textContent = ok
+              ? `${label} (${valueToCopy}) copied to clipboard.`
+              : `Please copy ${label} manually: ${valueToCopy}`;
+          }
+        });
+      });
+
+      // 6. Inquiry form submission & brief copy
+      const inquiryForm = document.getElementById('inquiryForm');
+      const copyBriefBtn = document.getElementById('copyBriefBtn');
+
+      function buildBriefText() {
+        const name = (document.getElementById('senderName')?.value || '').trim();
+        const email = (document.getElementById('senderEmail')?.value || '').trim();
+        const model = document.getElementById('engagementModel')?.value || 'Hourly';
+        const focus = document.getElementById('focusArea')?.value || 'Shopify & E-Commerce Storefront';
+        const details = (document.getElementById('projectDetails')?.value || '').trim();
+
+        return [
+          `Hi Rafael (Raf),`,
+          ``,
+          `I'd like to connect regarding a potential engagement:`,
+          `- Name: ${name || '[Your Name]'}`,
+          `- Email: ${email || '[Your Email]'}`,
+          `- Engagement Model: ${model}`,
+          `- Primary Focus: ${focus}`,
+          ``,
+          `Details:`,
+          `${details || '[Project or role details]'}`
+        ].join('\n');
+      }
+
+      inquiryForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('senderName')?.value || '').trim();
+        const email = (document.getElementById('senderEmail')?.value || '').trim();
+        const model = document.getElementById('engagementModel')?.value || 'Hourly';
+        const focus = document.getElementById('focusArea')?.value || '';
+        const details = (document.getElementById('projectDetails')?.value || '').trim();
+
+        if (!name || !email || !details) {
+          showFormStatus('Please fill in your name, email address, and project details before submitting.', 'error');
+          return;
+        }
+
+        const subject = encodeURIComponent(`Engagement Inquiry (${model}) — ${focus} — from ${name}`);
+        const body = encodeURIComponent(buildBriefText());
+        window.location.href = `mailto:spk.ralph@gmail.com?subject=${subject}&body=${body}`;
+
+        showFormStatus(
+          'Opened your email client with a pre-filled inquiry to spk.ralph@gmail.com. You can also use "Copy Formatted Brief" to paste directly into any message.',
+          'success'
+        );
+      });
+
+      copyBriefBtn?.addEventListener('click', () => {
+        const brief = buildBriefText();
+        const copied = copyToClipboardSafe(brief);
+        if (copied) {
+          showFormStatus('Formatted engagement brief copied to your clipboard.', 'success');
+        } else {
+          showFormStatus('Unable to copy automatically—please select and copy your details manually.', 'error');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
